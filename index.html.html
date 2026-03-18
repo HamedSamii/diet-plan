@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>النظام الغذائي — مرضى السكري وحساسية الحنطة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9e63;
+    --red: #c0392b;
+    --red-light: #fdf0ee;
+    --gold: #d4a017;
+    --gold-light: #fdf8ec;
+    --blue: #1a5276;
+    --blue-light: #eaf2f8;
+    --gray: #f8f9fa;
+    --dark: #1a1a2e;
+    --text: #2c3e50;
+    --border: #dee2e6;
+  }
+
+  body {
+    font-family: 'Tajawal', sans-serif;
+    background: #f0f4f0;
+    color: var(--text);
+    padding: 20px;
+  }
+
+  .page {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.12);
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--green) 0%, var(--green-mid) 100%);
+    padding: 32px 40px;
+    text-align: center;
+    position: relative;
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0; right: 0;
+    height: 30px;
+    background: white;
+    border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  }
+  .header h1 {
+    font-size: 26px;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+  }
+  .tags {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .tag {
+    background: rgba(255,255,255,0.2);
+    color: white;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    border: 1px solid rgba(255,255,255,0.3);
+  }
+
+  /* BODY */
+  .body { padding: 30px 36px 40px; }
+
+  /* MEAL SECTION */
+  .meal-section {
+    margin-bottom: 28px;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .meal-header {
+    padding: 14px 20px;
+    font-size: 17px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .meal-header.breakfast { background: var(--gold-light); color: var(--gold); border-bottom: 2px solid #f0d080; }
+  .meal-header.lunch { background: var(--green-light); color: var(--green); border-bottom: 2px solid #9fd4b8; }
+  .meal-header.dinner { background: var(--blue-light); color: var(--blue); border-bottom: 2px solid #a8c9e0; }
+  .meal-header.snack { background: #fef9f0; color: #e67e22; border-bottom: 2px solid #f5cba7; }
+  .meal-header.school { background: #f5eef8; color: #7d3c98; border-bottom: 2px solid #d2b4de; }
+  .meal-header.sweets { background: #fdf2f8; color: #c0392b; border-bottom: 2px solid #f1948a; }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0;
+  }
+  .option {
+    padding: 16px 20px;
+    border-left: 1px solid var(--border);
+  }
+  .option:last-child { border-left: none; }
+  .option-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #888;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .option ul { list-style: none; }
+  .option ul li {
+    font-size: 13.5px;
+    padding: 4px 0;
+    padding-right: 16px;
+    position: relative;
+    line-height: 1.5;
+    color: var(--text);
+  }
+  .option ul li::before {
+    content: '•';
+    position: absolute;
+    right: 0;
+    color: var(--green-mid);
+    font-weight: 900;
+  }
+
+  /* NOTES SECTION */
+  .notes-section {
+    margin-bottom: 28px;
+  }
+  .notes-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+  .note-card {
+    background: var(--gray);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    border-right: 4px solid var(--green-mid);
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  .note-num {
+    font-weight: 800;
+    color: var(--green);
+    margin-left: 6px;
+  }
+
+  /* FORBIDDEN / ALLOWED */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .list-box {
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .list-box-header {
+    padding: 12px 18px;
+    font-size: 15px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .forbidden .list-box-header { background: var(--red-light); color: var(--red); }
+  .allowed .list-box-header { background: var(--green-light); color: var(--green); }
+  .list-box ul { list-style: none; padding: 12px 18px; }
+  .list-box ul li {
+    font-size: 13px;
+    padding: 5px 22px;
+    position: relative;
+    line-height: 1.5;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .list-box ul li:last-child { border-bottom: none; }
+  .forbidden ul li::before { content: '✗'; position: absolute; right: 0; color: var(--red); font-weight: 900; }
+  .allowed ul li::before { content: '✓'; position: absolute; right: 0; color: var(--green); font-weight: 900; }
+
+  /* FOOTER */
+  .footer {
+    background: var(--dark);
+    padding: 16px 36px;
+    text-align: center;
+    color: rgba(255,255,255,0.6);
+    font-size: 12px;
+  }
+
+  @media (max-width: 600px) {
+    .body { padding: 20px; }
+    .two-col { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .option { border-left: none; border-bottom: 1px solid var(--border); }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <h1>النظام الغذائي الصحي</h1>
+    <p>مناسب لمرضى السكري + حساسية الحنطة</p>
+    <div class="tags">
+      <span class="tag">Gluten-Free</span>
+      <span class="tag">قليل الكربوهيدرات</span>
+      <span class="tag">يساعد على ضبط السكر</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- BREAKFAST -->
+    <div class="meal-section">
+      <div class="meal-header breakfast">🍳 وجبة الفطور (الريوك)</div>
+      <div class="options-grid">
+        <div class="option">
+          <div class="option-title">الخيار الأول</div>
+          <ul>
+            <li>2 بيض مسلوق أو مقلي بزيت الزيتون</li>
+            <li>خيار + طماطة + خس</li>
+            <li>قطعة جبن قليلة الدسم</li>
+            <li>كوب شاي أو قهوة بدون سكر (مسموح ستيفيا)</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثاني</div>
+          <ul>
+            <li>أومليت بالخضار (فلفل – بصل – سبانخ)</li>
+            <li>ملعقة صغيرة زيت زيتون</li>
+            <li>كوب شاي أو قهوة بدون سكر (مسموح ستيفيا)</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثالث</div>
+          <ul>
+            <li>زبادي خالٍ من السكر</li>
+            <li>ملعقة بذور شيا</li>
+            <li>برتقالة واحدة أو 2 حبات فراولة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- LUNCH -->
+    <div class="meal-section">
+      <div class="meal-header lunch">🍽️ وجبة الغداء</div>
+      <div class="options-grid">
+        <div class="option">
+          <div class="option-title">الخيار الأول</div>
+          <ul>
+            <li>صدر دجاج مشوي أو مسلوق</li>
+            <li>سلطة خضراء كبيرة مع ليمون وزيت زيتون</li>
+            <li>خضار مشوية (شجر – باذنجان – بروكلي)</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثاني</div>
+          <ul>
+            <li>سمك مشوي أو مشكل بحرية</li>
+            <li>سلطة ملفوف مع ليمون</li>
+            <li>نص كوب رز بسمتي (7–8 ملاعق فقط)</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثالث</div>
+          <ul>
+            <li>لحم مشوي خالي من الدهون</li>
+            <li>تبولة بدون برغل (استبداله بخيار مفروم)</li>
+            <li>زبادي قليل الدسم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- DINNER -->
+    <div class="meal-section">
+      <div class="meal-header dinner">🌙 وجبة العشاء</div>
+      <div class="options-grid">
+        <div class="option">
+          <div class="option-title">الخيار الأول</div>
+          <ul>
+            <li>تونة بالماء (مغسولة لتقليل الملح)</li>
+            <li>سلطة خضار</li>
+            <li>ملعقة زيت زيتون</li>
+            <li>قطعة موز واحدة قبل النوم</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثاني</div>
+          <ul>
+            <li>بيضتان + سبانخ مطبوخة</li>
+            <li>خيار + خس</li>
+            <li>قطعة موز واحدة قبل النوم</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثالث</div>
+          <ul>
+            <li>شوربة عدس خالية من القمح والشعير</li>
+            <li>طبق سلطة صغير</li>
+            <li>قطعة موز واحدة قبل النوم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SNACKS -->
+    <div class="meal-section">
+      <div class="meal-header snack">🍏 السناكات (اختياري — 1 إلى 2 يومياً)</div>
+      <div class="options-grid">
+        <div class="option">
+          <div class="option-title">سناكات عامة</div>
+          <ul>
+            <li>حفنة مكسرات غير مملحة (لوز أو جوز)</li>
+            <li>خيار أو جزر</li>
+            <li>تفاحة صغيرة</li>
+            <li>لبن (زبادي) قليل الدسم بدون سكر</li>
+            <li>قطعة جبن قليلة الدسم</li>
+            <li>2–3 تمرات فقط إذا كان السكر منتظماً</li>
+            <li>ذرة مسلوقة (قطعة واحدة)</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">بعد الريوك بـ 3 ساعات</div>
+          <ul>
+            <li>برتقالة واحدة</li>
+            <li>أو لالنكي واحدة</li>
+            <li>أو حبتين فراولة</li>
+            <li>أو كيوي واحدة</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">السناكات العصرية</div>
+          <ul>
+            <li>تفاحة خضراء مع مكسرات (جوز أو لوز أو كازو) — 10 إلى 15 فردة</li>
+            <li>عصير طبيعي فريش داخل البيت بدون سكر</li>
+            <li>شامية مصنوعة داخل المنزل بزيت زيتون بدون إضافات (فقط الملح)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHOOL SNACKS -->
+    <div class="meal-section">
+      <div class="meal-header school">🎒 سناكات مناسبة للمدرسة</div>
+      <div class="options-grid">
+        <div class="option">
+          <div class="option-title">الخيار الأول</div>
+          <ul>
+            <li>بطاطا مسلوقة صغيرة</li>
+            <li>جزر أو خيار</li>
+          </ul>
+        </div>
+        <div class="option">
+          <div class="option-title">الخيار الثاني</div>
+          <ul>
+            <li>لفة صغيرة من صدر الدجاج بخبز الذرة أو خبز دقيق اللوز</li>
+            <li>نصف برتقالة</li>
+            <li>نصف تفاحة</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- SWEETS -->
+    <div class="meal-section">
+      <div class="meal-header sweets">🍪 في حال حب الحلويات</div>
+      <div class="options-grid">
+        <div class="option" style="grid-column: 1 / -1;">
+          <ul>
+            <li>ينصح بإعداد كوكيز منزلي باستخدام: دقيق اللوز + محلي ستيفيا</li>
+            <li>بديل صحي وآمن لمرضى السكري وخالٍ من الحنطة</li>
+            <li>جميع الحلويات الدايت الجاهزة ممنوعة لأن أغلبها يحتوي على طحين عادي</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORBIDDEN / ALLOWED -->
+    <div class="two-col">
+      <div class="list-box forbidden">
+        <div class="list-box-header">🟥 الممنوعات (سكري + حساسية حنطة)</div>
+        <ul>
+          <li>الخبز بأنواعه: عراقي – لبناني – صمون – توست</li>
+          <li>المعكرونة</li>
+          <li>الكيك والبسكويت</li>
+          <li>البرغل – الجريش – الشوفان العادي</li>
+          <li>العصائر والغازيات (حتى الدايت)</li>
+          <li>السكريات والحلويات (حتى الدايت)</li>
+          <li>المقالي الثقيلة</li>
+          <li>القيمر والقشطة</li>
+          <li>الأجبان كاملة الدسم</li>
+        </ul>
+      </div>
+      <div class="list-box allowed">
+        <div class="list-box-header">🟩 البدائل المسموحة (Gluten-Free)</div>
+        <ul>
+          <li>خبز خالٍ من الغلوتين (ذرة – لوز)</li>
+          <li>رز بسمتي معتدل (7–8 ملاعق)</li>
+          <li>بطاطا مسلوقة أو مشوية (كمية صغيرة)</li>
+          <li>دقيق الذرة – دقيق اللوز</li>
+          <li>الأجبان خالية الدسم فقط</li>
+          <li>الحليب خالي الدسم أو كامل الدسم — كوب واحد يومياً (بدون نكهات)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="notes-section">
+      <div class="notes-title">📌 ملاحظات مهمة</div>
+
+      <div class="note-card">
+        <span class="note-num">١.</span>
+        الأجبان المسموح بها فقط خالية الدسم — القيمر والقشطة ممنوعة.
+      </div>
+
+      <div class="note-card">
+        <span class="note-num">٢.</span>
+        وجبة الفطور (الريوك) يجب أن تحتوي على بروتينات: بيض أو حليب أو أجبان خالية الدسم.
+      </div>
+
+      <div class="note-card">
+        <span class="note-num">٣.</span>
+        السناكات مثل الفواكه تُؤكل بعد الريوك بـ3 ساعات. السناكات العصرية: تفاحة خضراء مع مكسرات أو عصير فريش طبيعي بدون سكر أو شامية منزلية بزيت زيتون فقط.
+      </div>
+
+      <div class="note-card">
+        <span class="note-num">٤.</span>
+        الحليب مسموح وضروري للطفل لدعم النمو وتفادي أعراض هشاشة العظام وألم المفاصل. كوب واحد يومياً — خالي الدسم أو كامل الدسم — بدون نكهات (سادة فقط).
+      </div>
+
+      <div class="note-card">
+        <span class="note-num">٥.</span>
+        الحلويات الدايت الجاهزة كافة ممنوعة لأن أغلبها يحتوي على طحين عادي. إذا أراد الطفل أو المريض حلويات، يُعدّ في البيت بطحين اللوز فقط.
+      </div>
+
+      <div class="note-card">
+        <span class="note-num">٦.</span>
+        <strong>نقطة مهمة:</strong> يجب أن يكون جسم الطفل غنياً بالبروتين أكثر من الكربوهيدرات الممنوعة. البروتين: لحوم حمراء وبيضاء.
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">
+    عيادة الدكتور كنان المرسومي — بغداد، شارع فلسطين، ساحة بيروت
+  </div>
+
+</div>
+</body>
+</html>
